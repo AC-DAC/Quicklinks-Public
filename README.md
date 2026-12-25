@@ -47,7 +47,9 @@ The plugin serves the Quicklinks page directly at `/quicklinks/` — no WordPres
 
 ## CI/CD Pipeline
 
-Defined in `.github/workflows/quicklinks-release.yml`.
+**Pull requests** and pushes to `main` run the same checks as **validate** below, plus a gitleaks secret scan.
+
+**Releases** are defined in `.github/workflows/quicklinks-release.yml`.
 
 Four-job chain on version tag push (`v*`), also runnable manually via `workflow_dispatch`:
 
