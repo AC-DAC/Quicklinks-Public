@@ -27,7 +27,7 @@ Built by [Alex Chuc](https://github.com/AC-DAC) for [Ironbark Marketing](https:/
 - PHP 8.3 or higher
 - Pretty permalinks enabled (Settings → Permalinks, anything other than "Plain")
 - WordPress 5.8 or higher for automatic updates
-- Tested up to WordPress 7.1
+- Tested up to WordPress 7.2
 
 ## Installation
 
