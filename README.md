@@ -41,7 +41,7 @@ The plugin serves the Quicklinks page directly at `/quicklinks/` — no WordPres
 
 ## Usage
 
-- Upload a profile image and set optional link colours via **Quicklinks → Settings**
+- Upload a profile image and set optional link colours in the **Quicklinks** menu
 - Add, remove, and reorder directory buttons using drag and drop
 - Visit `yourdomain.com/quicklinks/` to see the live page
 
@@ -51,18 +51,18 @@ The plugin serves the Quicklinks page directly at `/quicklinks/` — no WordPres
 
 **Releases** are defined in `.github/workflows/quicklinks-release.yml`.
 
-Four-job chain on version tag push (`v*`), also runnable manually via `workflow_dispatch`:
+Four-job chain on version tag push (`v*`). It can be started by hand too, but only on a tag:
 
 ```
 validate → package → release → deploy-update-server
 ```
 
-- **validate** — runs PHPCS against plugin source enforcing WordPress-Extra ruleset (superset of WordPress Coding Standards), plus `php -l` syntax check
+- **validate** — stops unless the tag matches the plugin's version numbers, then runs PHPCS against plugin source enforcing WordPress-Extra ruleset (superset of WordPress Coding Standards), plus `php -l` syntax check
 - **package** — zips plugin source into a versioned artifact
 - **release** — creates a GitHub Release with the zip attached, version extracted from `README.txt` metadata
 - **deploy-update-server** — regenerates `quicklinks.json` manifest from `README.txt` and uploads zip + manifest to the self-hosted update server over FTPS; credentials are a dedicated FTP account jailed to the updates directory
 
-PHPCS configuration in `phpcs.xml`. Dependencies pinned in `composer.json` (PHPCS 3.x + WPCS 3.x).
+PHPCS configuration in `phpcs.xml`. Dependencies in `composer.json` (PHPCS 3.x + WPCS 3.x), exact versions in `composer.lock`.
 
 ---
 
